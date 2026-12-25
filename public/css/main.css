@@ -798,7 +798,7 @@ textarea:focus-visible {
   display: flex;
   align-items: flex-end;
   justify-content: center;
-  padding-right: 8.5rem;
+  padding-right: 9.75rem;
 }
 
 .hero-celestial-disc {
@@ -1015,23 +1015,7 @@ textarea:focus-visible {
   clip-path: circle(46.8% at 50% 50%);
   -webkit-mask-image: none;
   mask-image: none;
-  filter: contrast(1.02) saturate(1.03);
-}
-
-.hero-cutout-img.hero-cutout-art {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  width: 68.5%;
-  max-width: none;
-  height: 68.5%;
-  object-fit: cover;
-  object-position: center center;
-  transform: translate(-50%, -50%) scale(1.06);
-  border-radius: 999px;
-  clip-path: circle(46.8% at 50% 50%);
-  -webkit-mask-image: none;
-  mask-image: none;
+  background: #171324;
   filter: contrast(1.02) saturate(1.03);
 }
 
@@ -1039,7 +1023,8 @@ textarea:focus-visible {
   position: absolute;
   right: 0;
   top: 26%;
-  width: 132px;
+  width: max-content;
+  max-width: 148px;
   z-index: 3;
   padding-left: 0.85rem;
   border-left: 1px solid var(--line-dark);
@@ -1052,7 +1037,9 @@ textarea:focus-visible {
   font-family: var(--font-mono);
   font-size: 0.67rem;
   font-weight: 600;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.12em;
+  line-height: 1.35;
+  overflow-wrap: break-word;
   color: var(--ink-dark-secondary);
 }
 
@@ -2346,6 +2333,7 @@ textarea:focus-visible {
   display: block;
   width: 100%;
   aspect-ratio: 16 / 9;
+  object-fit: cover;
   background: #07070A;
 }
 
@@ -4013,6 +4001,16 @@ textarea:focus-visible {
 /* =========================================================================
    RESPONSIVE BREAKPOINTS
    ========================================================================= */
+@media (max-width: 1180px) {
+  .hero-visual-stage {
+    padding-right: 0;
+  }
+
+  .hero-side-notes {
+    display: none;
+  }
+}
+
 @media (max-width: 1050px) {
   .hero-split,
   .section-head-split,

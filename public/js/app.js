@@ -1206,11 +1206,13 @@
   function selectInlineReel(btn, autoPlay = true) {
     if (!btn || !inlineReelPlayer) return;
     const src = btn.getAttribute('data-inline-reel');
+    const poster = btn.getAttribute('data-poster');
     if (!src) return;
     const isEn = getCurrentLang() === 'en';
     const title = btn.getAttribute(isEn ? 'data-reel-title-en' : 'data-reel-title') || '';
     const sub = btn.getAttribute(isEn ? 'data-reel-sub-en' : 'data-reel-sub') || '';
 
+    if (poster) inlineReelPlayer.poster = poster;
     if (inlineReelPlayer.getAttribute('src') !== src) {
       inlineReelPlayer.src = src;
       inlineReelPlayer.load();
