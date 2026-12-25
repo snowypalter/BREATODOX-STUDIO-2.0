@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>CV — Nur Abdullah Kholiq</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    @page { size: A4; margin: 11mm 13mm; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Plus Jakarta Sans', 'Segoe UI', system-ui, -apple-system, sans-serif;
+      color: #131217;
+      background: #ECEAE4;
+      font-size: 9.4pt;
+      line-height: 1.44;
+      padding: 1.25rem 0 2.5rem;
+    }
+    .toolbar {
+      width: min(210mm, 94vw);
+      margin: 0 auto 0.9rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.65rem;
+      background: #131217;
+      color: #F5F4F0;
+      padding: 0.65rem 1rem;
+      border-radius: 2px;
+    }
+    .toolbar-left {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.74rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #B39AE3;
+    }
+    .toolbar-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .t-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.42rem 0.8rem;
+      border-radius: 2px;
+      border: 1px solid rgba(245, 244, 240, 0.24);
+      background: transparent;
+      color: #F5F4F0;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+    }
+    .t-btn:hover {
+      border-color: #B39AE3;
+      color: #B39AE3;
+    }
+    .t-btn.primary {
+      background: #6D4EA6;
+      border-color: #6D4EA6;
+      color: #FFFFFF;
+    }
+    .t-btn.primary:hover {
+      background: #523687;
+      color: #FFFFFF;
+    }
+    .t-btn.active {
+      background: #F5F4F0;
+      color: #131217;
+      border-color: #F5F4F0;
+    }
+    .sheet {
+      width: min(210mm, 94vw);
+      min-height: 297mm;
+      margin: 0 auto;
+      background: #FFFFFF;
+      padding: 12mm 13mm 11mm;
+      border-top: 5px solid #131217;
+      position: relative;
+      box-shadow: 0 18px 48px rgba(12, 12, 16, 0.14);
+    }
+    .sheet::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 38%;
+      height: 3px;
+      background: #6D4EA6;
+    }
+    .header {
+      display: grid;
+      grid-template-columns: 1fr 78px;
+      gap: 16px;
+      align-items: center;
+      padding-bottom: 11px;
+      border-bottom: 1.5px solid #131217;
+      margin-bottom: 11px;
+    }
+    .name {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 21pt;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: #131217;
+      line-height: 1.08;
+    }
+    .role {
+      font-size: 9.6pt;
+      font-weight: 700;
+      color: #6D4EA6;
+      margin-top: 4px;
+    }
+    .contacts {
+      margin-top: 6px;
+      font-size: 8.3pt;
+      color: #484654;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 3px 10px;
+    }
+    .photo {
+      width: 78px;
+      height: 100px;
+      border-radius: 3px;
+      overflow: hidden;
+      border: 1px solid #C8BEDF;
+      background: #F4F2FA;
+    }
+    .photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 14%;
+    }
+    .summary-block {
+      margin-bottom: 12px;
+    }
+    .kicker-head {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 7.8pt;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+      color: #523687;
+      margin-bottom: 4px;
+    }
+    .summary {
+      color: #2D2B36;
+      font-size: 8.9pt;
+      line-height: 1.48;
+    }
+    .cols {
+      display: grid;
+      grid-template-columns: 1.45fr 0.9fr;
+      gap: 20px;
+      align-items: start;
+      position: relative;
+    }
+    .cols-main {
+      padding-right: 14px;
+      border-right: 1px solid #E5DFEF;
+    }
+    h2 {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 8.2pt;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #523687;
+      border-bottom: 1px solid #D9D0EA;
+      padding-bottom: 3px;
+      margin-bottom: 8px;
+    }
+    .block { margin-bottom: 12px; }
+    .item { margin-bottom: 8.5px; }
+    .item-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+    }
+    .item-title { font-weight: 700; font-size: 9.2pt; color: #131217; }
+    .item-date {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 7.7pt;
+      font-weight: 700;
+      color: #6D4EA6;
+      white-space: nowrap;
+    }
+    .item-org { font-size: 8.4pt; font-weight: 600; color: #524F5E; margin-bottom: 3px; }
+    ul { padding-left: 14px; color: #2F2D38; font-size: 8.4pt; }
+    li { margin-bottom: 2px; }
+    li::marker { color: #6D4EA6; }
+    .note-line { font-size: 8.3pt; color: #3C3A47; }
+    .side-item { margin-bottom: 7.5px; }
+    .side-item strong { display: block; font-size: 8.5pt; color: #131217; }
+    .side-item p { font-size: 8.1pt; color: #43414D; line-height: 1.4; }
+    .skill-group strong { color: #6D4EA6; }
+    .foot-note {
+      margin-top: 10px;
+      padding-top: 7px;
+      border-top: 1px solid #D9D0EA;
+      font-size: 7.5pt;
+      color: #6E6C7D;
+    }
+    @media (max-width: 720px) {
+      .cols { grid-template-columns: 1fr; }
+      .cols-main { padding-right: 0; border-right: 0; }
+      .header { grid-template-columns: 1fr 68px; }
+      .photo { width: 68px; height: 88px; }
+    }
+    @media print {
+      body { background: #FFFFFF; padding: 0; }
+      .toolbar { display: none !important; }
+      .sheet { width: 100%; min-height: auto; box-shadow: none; padding: 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="toolbar">
+    <div class="toolbar-left">Curriculum Vitae · A4 Executive</div>
+    <div class="toolbar-actions">
+      <button class="t-btn active" type="button" data-lang="id">ID</button>
+      <button class="t-btn" type="button" data-lang="en">EN</button>
+      <button class="t-btn" type="button" id="printBtn">Cetak / Simpan PDF</button>
+      <a class="t-btn primary" id="downloadPdfBtn" href="/cv/download?lang=id" download="CV-Nur-Abdullah-Kholiq.pdf">Unduh PDF ↓</a>
+    </div>
+  </div>
+
+  <main class="sheet" id="cvSheet">
+    <header class="header">
+      <div>
+        <h1 class="name">Nur Abdullah Kholiq</h1>
+        <div class="role" id="cvRole">S1 Farmasi Klinis &amp; Komunitas (ATTK) · Kreator Konten Digital · Pengembang Web Kesehatan</div>
+        <div class="contacts" id="cvContacts">
+          <span>Tangerang Selatan, Indonesia</span>
+          <span>·</span>
+          <span>snowypalter@gmail.com</span>
+          <span>·</span>
+          <span>+62 878-2489-0792</span>
+          <span>·</span>
+          <span>linkedin.com/in/nur-abdullah-kholiq-905199295</span>
+          <span>·</span>
+          <span>IG: @nurabdullahkholiq_ / @breatodox_</span>
+        </div>
+      </div>
+      <div class="photo">
+        <img src="/src/assets/images/timeline_formal_portrait_1798187331046.jpg" style="transform: scale(1.12); object-position: center 16%;" alt="Illustrated portrait of Nur Abdullah Kholiq" referrerPolicy="no-referrer" />
+      </div>
+    </header>
+
+    <section class="summary-block">
+      <div class="kicker-head" id="sumTitle">Ringkasan Profesional</div>
+      <p class="summary" id="sumText">
+        Mahasiswa aktif S1 Farmasi Klinis &amp; Komunitas (Ketua Kelas) di STIKes Widya Dharma Husada dengan latar belakang SMK Farmasi Letris 2 dan pengalaman kerja langsung sebagai Asisten Tenaga Teknis Kefarmasian (ATTK) serta Content Creator di Apotek LakuFarma. Menggabungkan ketelitian pelayanan obat berbasis standar BPOM dan Kemenkes RI dengan komunikasi publik (Host Live Streaming) serta pengembangan aplikasi web edukasi kesehatan interaktif.
+      </p>
+    </section>
+
+    <div class="cols">
+      <div class="cols-main">
+        <div class="block">
+          <h2 id="expHeading">Pengalaman Kerja &amp; Kepemimpinan</h2>
+          <div id="expList"></div>
+        </div>
+        <div class="block">
+          <h2 id="eduHeading">Pendidikan</h2>
+          <div id="eduList"></div>
+        </div>
+      </div>
+
+      <div>
+        <div class="block">
+          <h2 id="certHeading">Sertifikasi &amp; Kepatuhan</h2>
+          <div id="certList"></div>
+        </div>
+        <div class="block">
+          <h2 id="projHeading">Proyek Web &amp; Kreatif</h2>
+          <div id="projList"></div>
+        </div>
+        <div class="block">
+          <h2 id="skillHeading">Kompetensi Utama</h2>
+          <div id="skillList"></div>
+        </div>
+        <div class="block">
+          <h2 id="langHeading">Bahasa</h2>
+          <div class="side-item"><p id="langText"></p></div>
+        </div>
+        <div class="block">
+          <h2 id="targetHeading">Target Peran &amp; Kesiapan</h2>
+          <div class="side-item"><p id="targetText"></p></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="foot-note" id="footNote"></div>
+  </main>
+
+  <script>
+    const DATA = {
+      id: {
+        role: 'S1 Farmasi Klinis & Komunitas (ATTK) · Kreator Konten Digital · Pengembang Web Kesehatan',
+        location: 'Tangerang Selatan, Indonesia',
+        sumTitle: 'Ringkasan Profesional',
+        summary: 'Mahasiswa aktif S1 Farmasi Klinis & Komunitas (Ketua Kelas) di STIKes Widya Dharma Husada dengan latar belakang SMK Farmasi Letris 2 dan pengalaman kerja langsung sebagai Asisten Tenaga Teknis Kefarmasian (ATTK) serta Content Creator di Apotek LakuFarma. Menggabungkan ketelitian pelayanan obat berbasis standar BPOM dan Kemenkes RI dengan komunikasi publik (Host Live Streaming) serta pengembangan aplikasi web edukasi kesehatan interaktif.',
+        expHeading: 'Pengalaman Kerja & Kepemimpinan',
+        experiences: [
+          {
+            title: 'Host Live Streaming Properti',
+            date: '2025 — 2026',
+            org: 'PT Analis Properti Indonesia (Winfield BSD) · Tangerang',
+            bullets: [
+              'Menyusun naskah siaran langsung dan mempresentasikan proyek properti kawasan BSD City & Park Serpong secara komunikatif.',
+              'Menjawab pertanyaan calon pembeli secara real-time untuk menjaga keterlibatan audiens dan konversi prospek.',
+            ],
+          },
+          {
+            title: 'Content Creator & Social Media Manager',
+            date: '9 Bulan',
+            org: 'Apotek LakuFarma · Tangerang Selatan',
+            bullets: [
+              'Memproduksi desain edukasi kesehatan (Canva) & video pendek (CapCut) hingga 99+ unggahan IG @lakufarma dan puluhan ribu tayangan TikTok @lakufarmaa.',
+              'Mengelola operasional penuh toko daring apotek meliputi katalog produk, promosi, dan layanan pelanggan di TikTok Shop, Shopee, dan Tokopedia.',
+            ],
+          },
+          {
+            title: 'Asisten Tenaga Teknis Kefarmasian (ATTK)',
+            date: '6 Bulan',
+            org: 'Apotek LakuFarma · Tangerang Selatan',
+            bullets: [
+              'Membantu penyiapan, peracikan sediaan obat sesuai resep dokter, dan Pelayanan Informasi Obat (PIO) di bawah supervisi Apoteker.',
+              'Mengelola penerimaan perbekalan farmasi, pencatatan kartu stok (FIFO/FEFO), serta administrasi penjualan langsung dan daring.',
+            ],
+          },
+          {
+            title: 'Food & Beverage Server',
+            date: '2023',
+            org: 'Orbit Brasserie',
+            bullets: [
+              'Mengasah ketepatan komunikasi pelanggan, hospitality, dan koordinasi tim pada ritme operasional berkecepatan tinggi.',
+            ],
+          },
+          {
+            title: 'Praktik Kerja Industri (Prakerin) Farmasi Komunitas',
+            date: '2022',
+            org: 'Apotek Granada · Tangerang Selatan',
+            bullets: [
+              'Membantu dispensing sediaan farmasi dasar, penataan obat menurut golongan, dan dokumentasi resep di bawah supervisi Apoteker.',
+            ],
+          },
+        ],
+        eduHeading: 'Pendidikan',
+        education: [
+          {
+            title: 'S1 Farmasi Klinis & Komunitas (Jalur Pra-Apoteker)',
+            date: '2023 — 2027',
+            org: 'STIKes Widya Dharma Husada · Tangerang Selatan · Studi Aktif',
+            note: 'Menjabat sebagai Ketua Kelas Angkatan; merancang prototipe edukasi pasien Ruang Obat & TENSI CARE.',
+          },
+          {
+            title: 'SMK Jurusan Farmasi (Uji Kompetensi ATTK)',
+            date: '2020 — 2023',
+            org: 'SMK Letris 2 Indonesia · Tersertifikasi',
+            note: 'Kompetensi peracikan sediaan dasar, pembacaan resep, farmakologi dasar, dan administrasi apotek.',
+          },
+        ],
+        certHeading: 'Sertifikasi & Kepatuhan',
+        certs: [
+          { label: 'Ijazah & Uji Kompetensi ATTK', sub: 'SMK Letris 2 Indonesia (2023)' },
+          { label: 'Sertifikat Prakerin Komunitas', sub: 'Apotek Granada · Supervisi APJ (2022)' },
+          { label: 'Pengalaman Klinis ATTK', sub: 'Apotek LakuFarma (6 Bulan Praktik)' },
+          { label: 'Standar Kepatuhan Klinis', sub: 'Kemenkes RI · BPOM · DAGUSIBU · FIFO/FEFO' },
+        ],
+        projHeading: 'Proyek Web & Kreatif',
+        projects: [
+          { name: 'Ruang Obat (Kalarma Obat)', desc: 'Aplikasi web cek 6 titik label resmi BPOM, Studio 3D kemasan, Lemari Obat digital & kuis DAGUSIBU.' },
+          { name: 'TENSI CARE', desc: 'Platform edukasi hipertensi (6 modul, 6+ kelas obat, rujukan Kemenkes/PERHI/WHO) & pemantau tensi.' },
+          { name: 'Kalarma Village', desc: 'Game edukasi desa apotek berbasis web dengan pilihan karakter, progres XP, dan audio interaktif.' },
+          { name: '@breatodox_ & Shutterstock', desc: '31 karya visual sastra medis, fotografi alam, dan kontributor terverifikasi Shutterstock.' },
+        ],
+        skillHeading: 'Kompetensi Utama',
+        skills: [
+          { group: 'Kefarmasian Klinis', items: 'Dispensing & Peracikan Resep (ATTK), PIO Pasien, DAGUSIBU, Kontrol Stok FIFO/FEFO, Keselamatan Lab.' },
+          { group: 'Media, Siaran & E-Commerce', items: 'Canva, CapCut, Manajemen IG & TikTok, TikTok Shop, Shopee, Tokopedia, Live Streaming Host.' },
+          { group: 'Web & AI Prototyping', items: 'Aplikasi Web Edukasi Kesehatan (HTML, CSS, JavaScript), UI/UX Edukatif, Prototipe Interaktif.' },
+        ],
+        langHeading: 'Bahasa',
+        langs: 'Bahasa Indonesia (Asli) · Bahasa Inggris (Komunikasi Profesional & Literasi Klinis)',
+        targetHeading: 'Target Peran & Kesiapan',
+        targetText: 'Siap berkontribusi untuk posisi Asisten Tenaga Teknis Kefarmasian (ATTK), Edukator Kesehatan Digital, Host Live Streaming, serta Pengembang Aplikasi Web Kesehatan di Tangerang Selatan / Jabodetabek.',
+        footNote: 'Catatan Klinis: Seluruh praktik dispensing & PIO dijalankan sesuai kewenangan ATTK di bawah supervisi Apoteker Penanggung Jawab (APJ).',
+        printBtn: 'Cetak / Simpan PDF',
+        dlBtn: 'Unduh PDF ↓',
+      },
+      en: {
+        role: 'B.Pharm Clinical & Community Pharmacy (ATTK) · Digital Content Creator · Health Web App Builder',
+        location: 'South Tangerang, Indonesia',
+        sumTitle: 'Professional Summary',
+        summary: 'Clinical & Community Pharmacy undergraduate (Class President) at STIKes Widya Dharma Husada with a vocational pharmacy foundation from SMK Letris 2 and hands-on dispensary experience as a Pharmacy Technical Assistant (ATTK) and Content Creator at Apotek LakuFarma. Combines BPOM/Kemenkes-aligned pharmaceutical rigor with confident live-streaming communication and interactive health web app development.',
+        expHeading: 'Experience & Leadership',
+        experiences: [
+          {
+            title: 'Property Live Streaming Host',
+            date: '2025 — 2026',
+            org: 'PT Analis Properti Indonesia (Winfield BSD) · Tangerang',
+            bullets: [
+              'Scripted and hosted live property broadcasts showcasing residential developments across BSD City and Park Serpong.',
+              'Handled real-time buyer inquiries during broadcasts to sustain engagement and drive qualified leads.',
+            ],
+          },
+          {
+            title: 'Content Creator & Social Media Manager',
+            date: '9 Months',
+            org: 'Apotek LakuFarma · South Tangerang',
+            bullets: [
+              'Produced Canva health graphics and CapCut short-form videos totaling 99+ Instagram posts (@lakufarma) and tens of thousands of TikTok views (@lakufarmaa).',
+              'Managed end-to-end pharmacy online storefronts, product catalogs, and promotions on TikTok Shop, Shopee, and Tokopedia.',
+            ],
+          },
+          {
+            title: 'Pharmacy Technical Assistant (ATTK)',
+            date: '6 Months',
+            org: 'Apotek LakuFarma · South Tangerang',
+            bullets: [
+              'Prepared and compounded prescriptions accurately while delivering Medicine Information Services (PIO) under Pharmacist supervision.',
+              'Managed inventory receiving, FIFO/FEFO stock tracking, and daily walk-in and marketplace sales administration.',
+            ],
+          },
+          {
+            title: 'Food & Beverage Server',
+            date: '2023',
+            org: 'Orbit Brasserie',
+            bullets: [
+              'Strengthened agile customer communication, hospitality, and team coordination in a fast-paced service environment.',
+            ],
+          },
+          {
+            title: 'Community Pharmacy Industrial Intern',
+            date: '2022',
+            org: 'Apotek Granada · South Tangerang',
+            bullets: [
+              'Supported prescription fulfillment, drug-class inventory organization, and pharmacy documentation under direct Pharmacist supervision.',
+            ],
+          },
+        ],
+        eduHeading: 'Education',
+        education: [
+          {
+            title: 'B.Pharm Clinical & Community Pharmacy (Pre-Pharmacist)',
+            date: '2023 — 2027',
+            org: 'STIKes Widya Dharma Husada · South Tangerang · Active',
+            note: 'Serving as Cohort Class President; built interactive patient-education web apps Ruang Obat and TENSI CARE.',
+          },
+          {
+            title: 'Vocational Pharmacy High School (ATTK Competency)',
+            date: '2020 — 2023',
+            org: 'SMK Letris 2 Indonesia · Certified',
+            note: 'Trained in foundational compounding, prescription interpretation, basic pharmacology, and dispensary ops.',
+          },
+        ],
+        certHeading: 'Credentials & Compliance',
+        certs: [
+          { label: 'Vocational Pharmacy Diploma & ATTK', sub: 'SMK Letris 2 Indonesia (2023)' },
+          { label: 'Community Dispensary Internship', sub: 'Apotek Granada · Pharmacist Supervised (2022)' },
+          { label: 'Verified Clinical ATTK Service', sub: 'Apotek LakuFarma (6 Months)' },
+          { label: 'Clinical Compliance Standards', sub: 'Kemenkes RI · BPOM · DAGUSIBU · FIFO/FEFO' },
+        ],
+        projHeading: 'Web Apps & Creative Works',
+        projects: [
+          { name: 'Ruang Obat (Kalarma Obat)', desc: '6-point official BPOM medication label checker, 3D packaging studio, digital medicine cabinet & DAGUSIBU quiz.' },
+          { name: 'TENSI CARE', desc: 'Hypertension education platform (6 modules, 6+ drug classes, Kemenkes/PERHI/WHO guides) & BP tracker.' },
+          { name: 'Kalarma Village', desc: 'Cozy fantasy apothecary web adventure game with character selection, XP progression & ambient audio.' },
+          { name: '@breatodox_ & Shutterstock', desc: '31 medical-literature visual works, nature photography, and verified Shutterstock contributor portfolio.' },
+        ],
+        skillHeading: 'Core Competencies',
+        skills: [
+          { group: 'Clinical Pharmacy', items: 'Prescription Dispensing & Compounding (ATTK), Patient PIO, DAGUSIBU, FIFO/FEFO Stock Control.' },
+          { group: 'Creative, Broadcast & E-Commerce', items: 'Canva, CapCut, IG & TikTok Growth, TikTok Shop, Shopee, Tokopedia, Live Streaming Hosting.' },
+          { group: 'Web & AI Prototyping', items: 'Interactive Health Education Web Apps (HTML, CSS, JavaScript), Educational UI/UX, AI Prototyping.' },
+        ],
+        langHeading: 'Languages',
+        langs: 'Indonesian (Native) · English (Professional Working & Clinical Literacy)',
+        targetHeading: 'Target Roles & Readiness',
+        targetText: 'Available for Pharmacy Assistant (ATTK), Digital Health Educator, Live Streaming Host, and Health Web App Builder roles across South Tangerang / Greater Jakarta.',
+        footNote: 'Clinical Scope Note: All prescription dispensing and PIO services are performed within ATTK authority under Responsible Pharmacist (APJ) supervision.',
+        printBtn: 'Print / Save PDF',
+        dlBtn: 'Download PDF ↓',
+      },
+    };
+
+    function renderCV(lang) {
+      const d = DATA[lang === 'en' ? 'en' : 'id'];
+      document.documentElement.lang = lang === 'en' ? 'en' : 'id';
+      document.getElementById('cvRole').textContent = d.role;
+      document.getElementById('cvContacts').firstElementChild.textContent = d.location;
+      document.getElementById('sumTitle').textContent = d.sumTitle;
+      document.getElementById('sumText').textContent = d.summary;
+      document.getElementById('expHeading').textContent = d.expHeading;
+      document.getElementById('eduHeading').textContent = d.eduHeading;
+      document.getElementById('certHeading').textContent = d.certHeading;
+      document.getElementById('projHeading').textContent = d.projHeading;
+      document.getElementById('skillHeading').textContent = d.skillHeading;
+      document.getElementById('langHeading').textContent = d.langHeading;
+      document.getElementById('langText').textContent = d.langs;
+      document.getElementById('targetHeading').textContent = d.targetHeading;
+      document.getElementById('targetText').textContent = d.targetText;
+      document.getElementById('footNote').textContent = d.footNote;
+      document.getElementById('printBtn').textContent = d.printBtn;
+
+      const dlBtn = document.getElementById('downloadPdfBtn');
+      dlBtn.textContent = d.dlBtn;
+      dlBtn.href = '/cv/download?lang=' + (lang === 'en' ? 'en' : 'id');
+      dlBtn.setAttribute('download', lang === 'en' ? 'CV-Nur-Abdullah-Kholiq-EN.pdf' : 'CV-Nur-Abdullah-Kholiq.pdf');
+
+      document.getElementById('expList').innerHTML = d.experiences
+        .map(
+          (e) => `
+          <div class="item">
+            <div class="item-head">
+              <span class="item-title">${e.title}</span>
+              <span class="item-date">${e.date}</span>
+            </div>
+            <div class="item-org">${e.org}</div>
+            <ul>${e.bullets.map((b) => `<li>${b}</li>`).join('')}</ul>
+          </div>`
+        )
+        .join('');
+
+      document.getElementById('eduList').innerHTML = d.education
+        .map(
+          (e) => `
+          <div class="item">
+            <div class="item-head">
+              <span class="item-title">${e.title}</span>
+              <span class="item-date">${e.date}</span>
+            </div>
+            <div class="item-org">${e.org}</div>
+            <p class="note-line">${e.note}</p>
+          </div>`
+        )
+        .join('');
+
+      document.getElementById('certList').innerHTML = d.certs
+        .map((c) => `<div class="side-item"><strong>${c.label}</strong><p>${c.sub}</p></div>`)
+        .join('');
+
+      document.getElementById('projList').innerHTML = d.projects
+        .map((p) => `<div class="side-item"><strong>${p.name}</strong><p>${p.desc}</p></div>`)
+        .join('');
+
+      document.getElementById('skillList').innerHTML = d.skills
+        .map((s) => `<div class="side-item skill-group"><strong>${s.group}</strong><p>${s.items}</p></div>`)
+        .join('');
+
+      document.querySelectorAll('.toolbar [data-lang]').forEach((b) => {
+        b.classList.toggle('active', b.dataset.lang === (lang === 'en' ? 'en' : 'id'));
+      });
+    }
+
+    const params = new URLSearchParams(window.location.search);
+    const initialLang = params.get('lang') === 'en' ? 'en' : 'id';
+    renderCV(initialLang);
+
+    document.querySelectorAll('.toolbar [data-lang]').forEach((btn) => {
+      btn.addEventListener('click', () => renderCV(btn.dataset.lang));
+    });
+    document.getElementById('printBtn').addEventListener('click', () => window.print());
+
+    document.getElementById('downloadPdfBtn').addEventListener('click', async (e) => {
+      e.preventDefault();
+      const lang = document.documentElement.lang === 'en' ? 'en' : 'id';
+      const filename = lang === 'en' ? 'CV-Nur-Abdullah-Kholiq-EN.pdf' : 'CV-Nur-Abdullah-Kholiq.pdf';
+      try {
+        const res = await fetch(`/cv/download?lang=${lang}&t=${Date.now()}`, { cache: 'no-store' });
+        if (!res.ok) throw new Error('Download failed');
+        const blob = await res.blob();
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 4000);
+      } catch (_) {
+        window.print();
+      }
+    });
+  </script>
+</body>
+</html>

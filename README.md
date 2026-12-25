@@ -1,11 +1,19 @@
-<div align="center">
+# Nur Abdullah Kholiq — Portfolio & Motion Showreel
 
-<img width="1200" height="475" alt="GHBanner" src="https://github.com/user-attachments/assets/0aa67016-6eaf-458a-adb2-6e31a0763ed6" />
+Personal portfolio website built with Express (`server.js`), vanilla HTML/CSS/JS, dynamic A4 PDF CV generation (`pdfkit`), dynamic QR shortcuts (`/api/qr`), and pre-rendered Remotion MP4 motion showreels (`public/videos/`).
 
-  <h1>Built with AI Studio</h2>
+## Run Locally
 
-  <p>The fastest path from prompt to production with Gemini.</p>
+```bash
+npm install
+npm start
+```
 
-  <a href="https://aistudio.google.com/apps">Start building</a>
+Server listens on `http://localhost:3000` (or `process.env.PORT`).
 
-</div>
+## Deploy Publicly
+
+Because `/cv/download`, `/api/qr`, `/videos/download/:file`, `/showreel`, and `/cv` are handled by `server.js`, deploy this repository as a **Node.js Web Service** (e.g. Google Cloud Run, Render, or Railway) rather than static-only GitHub Pages:
+
+- **Build Command**: `npm install`
+- **Start Command**: `npm start`

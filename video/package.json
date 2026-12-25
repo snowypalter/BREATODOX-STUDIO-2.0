@@ -1,0 +1,25 @@
+{
+  "name": "nak-portfolio-remotion",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Cinematic Remotion film & professional portfolio opening for Nur Abdullah Kholiq",
+  "scripts": {
+    "studio": "remotion studio src/index.ts",
+    "render:minimal": "remotion render src/index.ts PortfolioMinimalShowcase out/portfolio-minimal-showcase.mp4",
+    "render:opening": "remotion render src/index.ts PortfolioOpening out/portfolio-opening.mp4",
+    "render:film": "remotion render src/index.ts PortfolioFilmShowcase out/portfolio-film.mp4",
+    "render:all": "npm run render:minimal && npm run render:opening && npm run render:film"
+  },
+  "dependencies": {
+    "@remotion/cli": "4.0.286",
+    "@remotion/media-utils": "4.0.286",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "remotion": "4.0.286"
+  },
+  "devDependencies": {
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "typescript": "^5.8.2"
+  }
+}

@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Motion Showreel — Nur Abdullah Kholiq</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/main.css?v=20261214a" />
+  <style>
+    :root {
+      --obsidian: #0C0C10;
+      --obsidian-elevated: #16151C;
+      --obsidian-surface: #121118;
+      --alabaster: #F0EFEA;
+      --ink-secondary: #C8C3D6;
+      --purple: #6D4EA6;
+      --lavender: #B39AE3;
+      --line: rgba(240, 239, 234, 0.14);
+      --line-purple: rgba(179, 154, 227, 0.42);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      position: relative;
+      overflow-x: hidden;
+      background:
+        radial-gradient(circle at 75% 8%, rgba(109, 78, 166, 0.24) 0%, transparent 48%),
+        radial-gradient(circle at 18% 92%, rgba(179, 154, 227, 0.12) 0%, transparent 42%),
+        var(--obsidian);
+      color: var(--alabaster);
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      min-height: 100vh;
+      padding: 2rem 1.25rem 3.5rem;
+    }
+    .wrap {
+      position: relative;
+      z-index: 2;
+      width: min(1140px, 100%);
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding-bottom: 1.1rem;
+      border-bottom: 1px solid var(--line);
+    }
+    .kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--lavender);
+      margin-bottom: 0.35rem;
+    }
+    h1 {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: clamp(1.55rem, 3.2vw, 2.25rem);
+      font-weight: 600;
+      letter-spacing: -0.02em;
+    }
+    h1 em {
+      font-style: italic;
+      color: var(--lavender);
+    }
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.62rem 1.15rem;
+      border-radius: 2px;
+      border: 1px solid var(--line);
+      background: var(--obsidian-elevated);
+      color: var(--alabaster);
+      text-decoration: none;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.76rem;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: border-color 180ms ease, background 180ms ease, transform 180ms ease;
+    }
+    .btn:hover {
+      border-color: var(--lavender);
+      transform: translateY(-1px);
+    }
+    .btn.active, .btn.primary {
+      background: var(--purple);
+      color: var(--alabaster);
+      border-color: var(--lavender);
+    }
+    .player-shell {
+      border-radius: 4px;
+      overflow: hidden;
+      border: 1px solid var(--line-purple);
+      background: #07070A;
+      box-shadow: 0 28px 80px rgba(0, 0, 0, 0.72);
+    }
+    video {
+      display: block;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: #07070A;
+    }
+    .meta-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 1.15rem 1.4rem;
+      background: var(--obsidian-surface);
+      border-top: 1px solid var(--line);
+    }
+    .meta-title {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 1.18rem;
+      font-weight: 600;
+    }
+    .meta-sub {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
+      color: var(--ink-secondary);
+      margin-top: 0.25rem;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1rem;
+    }
+    .card {
+      padding: 1.25rem 1.35rem;
+      border-radius: 4px;
+      background: var(--obsidian-surface);
+      border: 1px solid var(--line);
+      cursor: pointer;
+      text-align: left;
+      color: inherit;
+      transition: border-color 180ms ease, transform 180ms ease, background 180ms ease;
+    }
+    .card:hover, .card.active {
+      border-color: var(--lavender);
+      background: var(--obsidian-elevated);
+      transform: translateY(-2px);
+    }
+    .card-tag {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.7rem;
+      letter-spacing: 0.14em;
+      color: var(--lavender);
+    }
+    .card h2 {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 1.2rem;
+      font-weight: 600;
+      margin: 0.4rem 0;
+    }
+    .card p {
+      font-size: 0.86rem;
+      color: var(--ink-secondary);
+      line-height: 1.55;
+    }
+  </style>
+</head>
+<body>
+  <div class="greek-graffiti-bg is-dark" aria-hidden="true" data-placement="right" data-secondary="true"></div>
+  <div class="wrap">
+    <header>
+      <div>
+        <div class="kicker">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="2" y="4" width="20" height="16" rx="2" />
+            <polygon points="10 9 16 12 10 15 10 9" fill="currentColor" stroke="none" />
+          </svg>
+          REMOTION MOTION SHOWREEL · 48KHZ SFX
+        </div>
+        <h1>Nur Abdullah Kholiq — <em>Screening Room</em></h1>
+      </div>
+      <div class="actions">
+        <a class="btn" href="/">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+          Kembali ke Portofolio
+        </a>
+        <button class="btn primary" id="downloadBtn" type="button" data-video-file="portfolio-minimal-showcase.mp4">
+          Unduh MP4
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <div class="player-shell">
+      <video id="videoPlayer" controls controlsList="nodownload" playsinline preload="metadata" src="/videos/portfolio-minimal-showcase.mp4"></video>
+      <div class="meta-bar">
+        <div>
+          <div class="meta-title" id="metaTitle">01 · Minimalist Upgrades &amp; QR Showcase (26s)</div>
+          <div class="meta-sub" id="metaSub">1920×1080 · 30FPS · Real Photos, Greek Hygieia, Theme Morph, Sound Move &amp; QR Barcode Outro</div>
+        </div>
+        <div class="actions">
+          <button class="btn active" type="button" data-src="/videos/portfolio-minimal-showcase.mp4" data-title="01 · Minimalist Upgrades &amp; QR Showcase (26s)" data-sub="1920×1080 · 30FPS · Real Photos, Greek Hygieia, Theme Morph, Sound Move &amp; QR Barcode Outro">Minimalist Showcase (26s)</button>
+          <button class="btn" type="button" data-src="/videos/portfolio-opening.mp4" data-title="02 · Professional Portfolio Opening (15s)" data-sub="1920×1080 · 30FPS · 2.39:1 Purple Obsidian Grade · Film Reel, Boom Drop &amp; Score">Opening (15s)</button>
+          <button class="btn" type="button" data-src="/videos/portfolio-film.mp4" data-title="03 · Portfolio Film Showcase (32s)" data-sub="1920×1080 · 30FPS · 5-Act Cinema Film · Ruang Obat, TENSI CARE, Kalarma &amp; Creative Proofs">Full Film (32s)</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid">
+      <button class="card active" type="button" data-src="/videos/portfolio-minimal-showcase.mp4" data-title="01 · Minimalist Upgrades &amp; QR Showcase (26s)" data-sub="1920×1080 · 30FPS · Real Photos, Greek Hygieia, Theme Morph, Sound Move &amp; QR Barcode Outro">
+        <div class="card-tag">REEL 01 · 26 DETIK · BARU</div>
+        <h2>Minimalist Upgrades &amp; QR Outro Showcase</h2>
+        <p>Desain modern minimalis estetik menampilkan foto asli jas lab &amp; partikel Celestial Disc, Cawan Ular Hygieia berputar, micro-animations &amp; foto CV, switcher Obsidian↔Alabaster, serta QR barcode akhir.</p>
+      </button>
+      <button class="card" type="button" data-src="/videos/portfolio-opening.mp4" data-title="02 · Professional Portfolio Opening (15s)" data-sub="1920×1080 · 30FPS · 2.39:1 Purple Obsidian Grade · Film Reel, Boom Drop &amp; Score">
+        <div class="card-tag">REEL 02 · 15 DETIK</div>
+        <h2>Opening Video Portofolio Profesional</h2>
+        <p>Hitungan leader 35mm, orbital celestial halo, potret jas lab farmasi asli, montase 3 pilar keahlian, dan slate identitas resmi dengan sub-bass drop &amp; chime SFX.</p>
+      </button>
+      <button class="card" type="button" data-src="/videos/portfolio-film.mp4" data-title="03 · Portfolio Film Showcase (32s)" data-sub="1920×1080 · 30FPS · 5-Act Cinema Film · Ruang Obat, TENSI CARE, Kalarma &amp; Creative Proofs">
+        <div class="card-tag">REEL 03 · 32 DETIK</div>
+        <h2>Video Film Portofolio Lengkap (5 Babak)</h2>
+        <p>Color grading Purple Obsidian, transisi anamorphic flare, menampilkan profil farmasi klinis, 3 aplikasi web kesehatan, bukti karya kreatif, dan slate kontak.</p>
+      </button>
+    </div>
+  </div>
+
+  <script>
+    const player = document.getElementById('videoPlayer');
+    const titleEl = document.getElementById('metaTitle');
+    const subEl = document.getElementById('metaSub');
+    const downloadBtn = document.getElementById('downloadBtn');
+    const switchers = document.querySelectorAll('[data-src]');
+
+    function selectReel(el) {
+      const src = el.getAttribute('data-src');
+      const title = el.getAttribute('data-title');
+      const sub = el.getAttribute('data-sub');
+      if (!src) return;
+      player.src = src;
+      player.play().catch(() => {});
+      titleEl.textContent = title;
+      subEl.textContent = sub;
+      const fileName = src.split('/').pop() || 'showreel.mp4';
+      downloadBtn.dataset.videoFile = fileName;
+      switchers.forEach((item) => {
+        item.classList.toggle('active', item.getAttribute('data-src') === src);
+      });
+    }
+
+    switchers.forEach((el) => el.addEventListener('click', () => selectReel(el)));
+
+    downloadBtn.addEventListener('click', async () => {
+      if (downloadBtn.dataset.downloading === '1') return;
+      const fileName = downloadBtn.dataset.videoFile || 'portfolio-minimal-showcase.mp4';
+      const streamUrl = `/videos/${encodeURIComponent(fileName)}`;
+      const origHtml = downloadBtn.innerHTML;
+      downloadBtn.dataset.downloading = '1';
+      try {
+        downloadBtn.textContent = 'Mengunduh MP4...';
+        const res = await fetch(streamUrl, {
+          method: 'GET',
+          credentials: 'include',
+          headers: { Accept: 'video/mp4,application/octet-stream,*/*' },
+        });
+        if (!res.ok) throw new Error('Download failed');
+        const contentType = (res.headers.get('content-type') || '').toLowerCase();
+        if (contentType.includes('text/html')) throw new Error('Proxy HTML');
+        const rawBlob = await res.blob();
+        if (!rawBlob || rawBlob.size < 100000 || (rawBlob.type || '').includes('html')) {
+          throw new Error('Invalid payload');
+        }
+        const blobUrl = URL.createObjectURL(new Blob([rawBlob], { type: 'video/mp4' }));
+        const a = document.createElement('a');
+        a.href = blobUrl;
+        a.download = fileName;
+        a.style.display = 'none';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        setTimeout(() => URL.revokeObjectURL(blobUrl), 8000);
+      } catch (_) {
+        downloadBtn.textContent = 'Buka Tab Baru untuk Unduh';
+        setTimeout(() => { downloadBtn.innerHTML = origHtml; }, 2600);
+        return;
+      } finally {
+        delete downloadBtn.dataset.downloading;
+      }
+      downloadBtn.innerHTML = origHtml;
+    });
+  </script>
+  <script src="/js/hygieia-bg.js?v=20261213a" defer></script>
+</body>
+</html>
