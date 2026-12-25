@@ -524,7 +524,10 @@ async function handleSaveCvToDrive() {
   if (saveCvBtn) saveCvBtn.disabled = true;
   try {
     notifyToast(isEn() ? 'Saving CV PDF to Google Drive...' : 'Menyimpan CV PDF ke Google Drive...');
-    const cvRes = await fetch(`/cv/download?lang=${lang}`, { credentials: 'include' });
+    let cvRes = await fetch(`public/cv/${encodeURIComponent(fileName)}`).catch(() => null);
+    if (!cvRes || !cvRes.ok || !(cvRes.headers.get('content-type') || '').toLowerCase().includes('pdf')) {
+      cvRes = await fetch(`/cv/download?lang=${lang}`, { credentials: 'include' });
+    }
     if (!cvRes.ok) throw new Error(`HTTP ${cvRes.status}`);
     const pdfBlob = await cvRes.blob();
     await uploadBlobToDrive(fileName, pdfBlob, 'application/pdf');
@@ -667,7 +670,17 @@ async function handleSignOut() {
 async function initDriveWorkspace() {
   renderAuthView();
   try {
-    const cfgRes = await fetch('/api/firebase-config', { cache: 'no-store' });
+    const h = window.location.hostname || '';
+    const isExpressHost =
+      (h === 'localhost' && window.location.port === '3000') ||
+      h.includes('ais-dev') ||
+      h.includes('ais-pre');
+    const primaryCfgUrl = isExpressHost ? '/api/firebase-config' : 'firebase-applet-config.json';
+    const fallbackCfgUrl = isExpressHost ? 'firebase-applet-config.json' : '/api/firebase-config';
+    let cfgRes = await fetch(primaryCfgUrl, { cache: 'no-store' }).catch(() => null);
+    if (!cfgRes || !cfgRes.ok) {
+      cfgRes = await fetch(fallbackCfgUrl, { cache: 'no-store' });
+    }
     if (!cfgRes.ok) throw new Error(`HTTP ${cfgRes.status}`);
     const firebaseConfig = await cfgRes.json();
 

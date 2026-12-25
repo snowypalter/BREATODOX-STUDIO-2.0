@@ -46,6 +46,7 @@ const staticNoCache = {
   },
 };
 
+app.use('/public', express.static(path.join(__dirname, 'public'), staticNoCache));
 app.use('/css', express.static(path.join(__dirname, 'public/css'), staticNoCache));
 app.use('/js', express.static(path.join(__dirname, 'public/js'), staticNoCache));
 app.use('/media', express.static(path.join(__dirname, 'public/media'), staticLongCache));
@@ -146,9 +147,9 @@ app.get(['/showreel', '/showreel.html'], (_req, res) => {
   res.sendFile(path.join(__dirname, 'showreel.html'));
 });
 
-app.get(['/cv/preview', '/cv'], (_req, res) => {
-  res.setHeader('Cache-Control', 'no-cache');
-  res.sendFile(path.join(__dirname, 'public/cv/cv-print.html'));
+app.get(['/cv/preview', '/cv'], (req, res) => {
+  const qs = req.url.includes('?') ? req.url.slice(req.url.indexOf('?')) : '';
+  res.redirect(302, `/public/cv/cv-print.html${qs}`);
 });
 
 app.get('/cv/download', async (req, res) => {

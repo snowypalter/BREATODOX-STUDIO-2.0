@@ -1018,6 +1018,23 @@ textarea:focus-visible {
   filter: contrast(1.02) saturate(1.03);
 }
 
+.hero-cutout-img.hero-cutout-art {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 68.5%;
+  max-width: none;
+  height: 68.5%;
+  object-fit: cover;
+  object-position: center center;
+  transform: translate(-50%, -50%) scale(1.06);
+  border-radius: 999px;
+  clip-path: circle(46.8% at 50% 50%);
+  -webkit-mask-image: none;
+  mask-image: none;
+  filter: contrast(1.02) saturate(1.03);
+}
+
 .hero-side-notes {
   position: absolute;
   right: 0;
@@ -1214,6 +1231,12 @@ textarea:focus-visible {
   object-fit: cover;
   object-position: center 14%;
   filter: contrast(1.05) saturate(0.92) brightness(1.01);
+}
+
+.about-portrait-frame img.art-trim {
+  object-position: center 22%;
+  transform: scale(1.12);
+  filter: contrast(1.02) saturate(1.02);
 }
 
 .about-portrait-frame img.art-trim {
@@ -2737,6 +2760,11 @@ textarea:focus-visible {
   object-fit: cover;
   object-position: center 20%;
   filter: contrast(1.06) saturate(0.88) brightness(0.99);
+}
+
+.timeline-proof-box img.art-trim {
+  transform: scale(1.12);
+  filter: contrast(1.02) saturate(1.02);
 }
 
 .timeline-proof-box img.art-trim {
